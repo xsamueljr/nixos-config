@@ -219,6 +219,9 @@ in
 
   services.flatpak.enable = true;
 
+  programs.appimage.enable = true;
+  programs.appimage.binfmt = true;
+
   # nix-ld with common libraries so a lot of binaries work
   programs.nix-ld = {
     enable = true;
