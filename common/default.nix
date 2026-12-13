@@ -209,6 +209,9 @@ in
       vscode-fhs
       brave
       vesktop
+
+      # To be able to live in peace
+      appimage-run
     ]);
 
   programs.steam.enable = true;
