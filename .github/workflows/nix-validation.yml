@@ -17,9 +17,6 @@ jobs:
       # --- Install Nix ---
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@v3
-        with:
-          nix-version: "stable"
-          profile-purge: true
 
       # --- Check nixfmt for all .nix files ---
       # Fails if any file is not properly formatted
