@@ -1,0 +1,41 @@
+name: Nix Validation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@v3
+
+      - name: Check Nix formatting with nixfmt
+        id: nixfmt-check
+        run: |
+          nix run nixpkgs#nixfmt -- --check **/*.nix
+          echo "exit-code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Evaluate nixos configurations
+        id: flake-check
+        run: |
+          nix flake check .
+          echo "exit-code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Fail if nixfmt errors
+        if: steps.nixfmt-check.outputs.exit-code != 0
+        run: |
+          echo "❌ nixfmt formatting check failed"
+          exit 1
+
+      - name: Fail if flake evaluation errors
+        if: steps.flake-check.outputs.exit-code != 0
+        run: |
+          echo "❌ nixos configuration evaluation failed"
+          exit 1
