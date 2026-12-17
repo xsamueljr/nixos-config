@@ -10,40 +10,30 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # --- Checkout repository ---
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      # --- Install Nix ---
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@v3
 
-      # --- Check nixfmt for all .nix files ---
-      # Fails if any file is not properly formatted
       - name: Check Nix formatting with nixfmt
         id: nixfmt-check
         run: |
           nix run nixpkgs#nixfmt -- --check **/*.nix
           echo "exit-code=$?" >> "$GITHUB_OUTPUT"
 
-      # --- Evaluate both host configurations using nix flake check ---
-      # Lightweight validation that checks the flake without building
-      # the full system image. Evaluates both nixos-laptop and
-      # nixos-desktop configurations.
       - name: Evaluate nixos configurations
         id: flake-check
         run: |
           nix flake check .
           echo "exit-code=$?" >> "$GITHUB_OUTPUT"
 
-      # --- Fail if nixfmt check failed ---
       - name: Fail if nixfmt errors
         if: steps.nixfmt-check.outputs.exit-code != 0
         run: |
           echo "❌ nixfmt formatting check failed"
           exit 1
 
-      # --- Fail if flake evaluation errors ---
       - name: Fail if flake evaluation errors
         if: steps.flake-check.outputs.exit-code != 0
         run: |
