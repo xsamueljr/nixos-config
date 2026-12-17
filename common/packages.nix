@@ -26,6 +26,7 @@ in
       jetbrains.idea
       docker-compose
       gnome-boxes
+      gh
 
       btop
 
