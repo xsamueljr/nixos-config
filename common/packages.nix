@@ -83,5 +83,7 @@ in
       # To be able to live in peace
       appimage-run
       distrobox
+
+      azahar
     ]);
 }
