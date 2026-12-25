@@ -32,7 +32,6 @@
 
   services.ollama = {
     enable = true;
-    acceleration = "cuda";  # Enable CUDA acceleration
     package = pkgs.ollama-cuda;  # Explicitly use CUDA package
     
     # Model storage directory (avoids duplicate models in ~/.ollama)
