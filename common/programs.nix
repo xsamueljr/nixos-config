@@ -6,6 +6,12 @@
 {
   programs.steam.enable = true;
 
+  # nix-search-tv: Fuzzy search for Nix packages, options, and home-manager
+  # Barebones: just add to environment.systemPackages
+  environment.systemPackages = with pkgs; [
+    nix-search-tv
+  ];
+
   services.flatpak.enable = true;
 
   programs.appimage.enable = true;

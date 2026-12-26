@@ -45,4 +45,12 @@
   };
 
   programs.home-manager.enable = true;
+
+  # Television integration for nix-search-tv
+  programs.nix-search-tv.enableTelevisionIntegration = true;
+
+  # Fzf integration - ns command for fuzzy searching nix packages
+  programs.bash.shellAliases = {
+    ns="nix-search-tv print | fzf --preview 'nix-search-tv preview {}' --scheme history";
+  };
 }
