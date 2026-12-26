@@ -72,6 +72,7 @@ in
       nixd
       ripgrep
       fd
+      fzf
 
       # Desktop apps
       vlc
