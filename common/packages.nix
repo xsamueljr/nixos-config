@@ -1,19 +1,10 @@
-{
-  pkgs,
-  pkgs-v3,
-  inputs,
-  ...
-}:
+{ ... }:
 let
-  unstable = import inputs.nixpkgs-unstable {
-    system = "x86_64-linux";
-    config.allowUnfree = true;
-  };
+  pkgs-v3 = import ./pkgs-v3.nix { inherit inputs; };
 in
 {
   environment.systemPackages =
     (with pkgs; [
-
       # Desktop apps
 
       gnome-tweaks
@@ -48,7 +39,7 @@ in
       runcat
       blur-my-shell
     ])
-    ++ (with unstable; [
+    ++ (with pkgs-v3; [
       bun
       go
       opencode

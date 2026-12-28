@@ -17,7 +17,6 @@
 
   # Enable Nixpkgs CUDA support (required for ollama-cuda)
   nixpkgs.config = {
-    allowUnfree = true;
     cudaCapabilities = [ "8.9" ];  # RTX 4060 has compute capability 8.9
   };
 

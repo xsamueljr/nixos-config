@@ -51,6 +51,25 @@
 
       vulkan-loader
 
+      # Librerías para apps tipo Electron/Chromium (GTK, GLib, audio, etc.)
+      # Requeridas por LocalMaxxer (https://localmaxxer.org/)
+      glib
+      nspr
+      atk
+      at-spi2-core
+      cups
+      dbus
+      cairo
+      gtk3
+      pango
+      libxcomposite
+      libxrandr
+      libgbm
+      libxcb
+      libxkbcommon
+      udev
+      alsa-lib
+
       # LSPs de Zed
       keyutils
       libgcc.lib

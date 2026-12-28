@@ -1,21 +1,13 @@
 { ... }:
-
 {
-  # pa no llenar el disco
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 7d";
-  };
-
   # nix moderno
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
   ];
 
-  nixpkgs.config.allowUnfree = true;
+  # stateVersion is managed at the flake level, do not change here
 
-  # DO NOT CHANGE THIS VALUE
-  system.stateVersion = "25.11";
+  # pkgs-v3 is now provided by common/pkgs-v3.nix
+  # nixpkgs.config.allowUnfree is no longer needed here
 }
