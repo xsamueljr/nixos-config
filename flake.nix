@@ -21,30 +21,29 @@
     }@inputs:
     let
       system = "x86_64-linux";
+      pkgs-v3 = import ./common/pkgs-v3.nix {
+        inherit inputs system;
+      };
     in
     {
       nixosConfigurations = {
         nixos-laptop = nixpkgs.lib.nixosSystem {
           specialArgs = {
-            inherit inputs;
-            nixpkgs-unstable-url = nixpkgs-unstable.url;
-            hostType = "laptop";
+            inherit inputs pkgs-v3;
           };
           modules = [
             ./hosts/laptop/configuration.nix
-            ./common/default.nix
+            ./common/home.nix
           ];
         };
 
         nixos-desktop = nixpkgs.lib.nixosSystem {
           specialArgs = {
-            inherit inputs;
-            nixpkgs-unstable-url = nixpkgs-unstable.url;
-            hostType = "desktop";
+            inherit inputs pkgs-v3;
           };
           modules = [
             ./hosts/desktop/configuration.nix
-            ./common/default.nix
+            ./common/home.nix
           ];
         };
       };

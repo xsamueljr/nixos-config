@@ -1,7 +1,4 @@
-{ ... }:
-let
-  pkgs-v3 = import ./pkgs-v3.nix { inherit inputs; };
-in
+{ pkgs-v3, ... }:
 {
   nixpkgs.config.android_sdk.accept_license = true;
 

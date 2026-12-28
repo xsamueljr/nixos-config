@@ -1,7 +1,8 @@
-{ ... }:
-let
-  pkgs-v3 = import ./pkgs-v3.nix { inherit inputs; };
-in
+{
+  pkgs,
+  pkgs-v3,
+  ...
+}:
 {
   environment.systemPackages =
     (with pkgs; [
