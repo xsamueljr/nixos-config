@@ -79,5 +79,8 @@
       gearlever
 
       azahar
+
+      # Required by some AppImages (e.g., switchblade)
+      libpng
     ]);
 }
